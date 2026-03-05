@@ -1,0 +1,15 @@
+[Unit]
+Description=Memory MCP HTTP Server (FastMCP)
+After=network.target ollama.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/memory-mcp
+ExecStart=/home/ubuntu/.local/bin/uv run python server_http.py --port 8484 --transport http
+Restart=always
+RestartSec=5
+Environment=HOME=/home/ubuntu
+
+[Install]
+WantedBy=multi-user.target
